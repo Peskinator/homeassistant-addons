@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.34
+
+- Automated update to upstream container digest `sha256:3d3584304d660ac54e5230cfe7225d8d00c63f5c7f93e02ee4659d8ad01a40eb`.
+
 ## 0.1.33
 
 - Automated update to upstream container digest `sha256:08da013330903a4818821916993ca36b4df227d0d606c94cf82be1610f1af0c3`.
