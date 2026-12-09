@@ -1,6 +1,6 @@
 name: "SFTPGo"
 slug: "sftpgo"
-version: "2.7.6-2"
+version: "2.8.0-1"
 image: "ghcr.io/peskinator/ha-sftpgo"
 description: >
   Self-hosted SFTP server with a web admin UI, backed by persistent Home Assistant storage.
