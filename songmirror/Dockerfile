@@ -1,4 +1,4 @@
-ARG BUILD_SONGMIRROR_IMAGE="ghcr.io/ahnafnafee/songmirror@sha256:7644fbb45264c8d4caabc2c10bd67f5d67b1540e7a95a8cb16510bf7efc228fc"
+ARG BUILD_SONGMIRROR_IMAGE="ghcr.io/ahnafnafee/songmirror@sha256:4fcc5bd825ca4c9b692f6f61d1abbfcc4dd89238dcc544cc007cdcf0d0cc1212"
 FROM ${BUILD_SONGMIRROR_IMAGE}
 
 ARG BUILD_ARCH
