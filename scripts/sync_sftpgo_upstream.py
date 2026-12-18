@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -26,6 +27,9 @@ def release_version() -> str:
             "User-Agent": "peskinator-homeassistant-sftpgo-updater",
         },
     )
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
     with urlopen(request, timeout=30) as response:
         release = json.load(response)
 
