@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.7.4-1
+
+- Update to stable SoulSync 3.7.4, pinned to `sha256:f2f9f52e8ac2a4a38c3865146b0c898b8dbd4744b473ecca236e22c1dc6050f2`.
+
 ## 3.7.3-1
 
 - Update to stable SoulSync 3.7.3, pinned to `sha256:7fe6cd6a102554d055712f7bb82edcd80d511f72715c8eaa38c5f13f002795b3`.
