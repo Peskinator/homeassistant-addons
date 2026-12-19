@@ -3,10 +3,6 @@ on:
   schedule:
     - cron: "7 6 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/test_soulsync_persistence.py
 permissions:
   contents: write
   packages: write
