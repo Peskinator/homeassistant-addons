@@ -23,13 +23,17 @@ callback port, configure the provider redirect URL accordingly.
 | --- | --- | --- |
 | Settings and provider token files | `/app/config` | private app `/data/config` |
 | SQLite databases, encryption key, session identity | `/app/data` | private app `/data/data` |
-| Avatars, artwork, album staging and other storage | `/app/storage` | private app `/data/storage` |
+| Avatars and playlist covers (3.7.4 onward) | `/app/data/avatars`, `/app/data/playlist_covers` | private app `/data/data` |
+| Album staging and other storage | `/app/storage` | private app `/data/storage` |
 | Logs, custom scripts and tool caches | `/app/logs`, `/app/scripts`, home/cache | private app `/data` |
 | Shared music library | `/app/Transfer` | `/media/soulsync/music` |
 | Separate profile libraries | `/app/libraries` | `/media/soulsync/libraries` |
 | Incoming downloads | `/app/downloads` | `/share/soulsync/downloads` |
 | Manual import inbox | `/app/Staging` | `/share/soulsync/inbox` |
 | Podcasts, audiobooks, music videos, samples | matching `/app` folders | corresponding `/media/soulsync` folders |
+
+SoulSync 3.7.4 migrates avatars and playlist covers from `/app/storage` on
+startup. Both locations are included in the app's private backup.
 
 The first three app options can relocate the media root, download folder and
 inbox **before first use**. Changing one later does not migrate existing files:

@@ -37,12 +37,18 @@ from pathlib import Path
 from core.settings import ConfigManager
 c=ConfigManager()
 marker="ha-container-replacement-probe"
+artwork={"avatars":".avatar-probe", "playlist_covers":".cover-probe"}
 if os.environ.get("NOT_USED"): raise AssertionError()
 '''
 SEED = PROBE + '''
 c.set("ha_persistence_probe", marker)
 c.set("spotify.client_secret", "synthetic-persistence-probe-not-a-real-secret")
-paths=["/app/config/.provider-probe", "/app/data/.identity-probe", "/app/storage/avatars/.avatar-probe",
+# Simulate artwork saved before 3.7.4, which migrates it on the next boot.
+for folder, filename in artwork.items():
+    legacy=Path("/app/storage") / folder
+    legacy.mkdir(parents=True,exist_ok=True)
+    (legacy / filename).write_text(marker)
+paths=["/app/config/.provider-probe", "/app/data/.identity-probe", "/app/storage/.storage-probe",
        "/app/scripts/.script-probe", "/app/Transfer/.music-probe", "/app/Staging/.upload-probe",
        "/app/downloads/.download-probe", "/app/libraries/.profile-probe", "/app/podcasts/.podcast-probe",
        "/app/audiobooks/.book-probe", "/app/MusicVideos/.video-probe", "/app/samples/.sample-probe",
@@ -63,6 +69,18 @@ s=json.loads(Path("/app/data/persistence-probe.json").read_text())
 assert c.get("ha_persistence_probe")==marker, "settings reset"
 assert c.get("spotify.client_secret")=="synthetic-persistence-probe-not-a-real-secret", "encrypted token lost"
 assert hashlib.sha256(Path("/app/data/.encryption_key").read_bytes()).hexdigest()==s["key"], "encryption key replaced"
+# Check the directories SoulSync actually serves, never a leftover backup.
+from importlib.util import find_spec
+if find_spec("core.data_dir") is not None:
+    from core.data_dir import avatar_dir, playlist_cover_dir
+    active={"avatars":Path(avatar_dir()), "playlist_covers":Path(playlist_cover_dir())}
+else:
+    active={folder:Path("/app/storage") / folder for folder in artwork}
+for folder, filename in artwork.items():
+    target=(active[folder] / filename).resolve()
+    assert Path("/data") in target.parents, str(target)
+    assert target.read_text()==marker, "artwork lost: "+str(target)
+    print("PASS: artwork persisted at", target)
 for p in s["paths"]:
     assert Path(p).read_text()==marker, "file lost: "+p
     target=Path(p).resolve()
