@@ -1,6 +1,9 @@
 name: Sync stable Rewindarr releases
 
 on:
+  push:
+    paths:
+      - .github/workflows/sync-rewindarr-upstream.yml
   schedule:
     - cron: "53 5 * * *"
   workflow_dispatch:
@@ -30,3 +33,4 @@ jobs:
           git commit -m "chore(rewindarr): update stable upstream"
           git pull --rebase origin main
           git push origin HEAD:main
+
