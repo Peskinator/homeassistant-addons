@@ -1,0 +1,22 @@
+name: Rewindarr
+slug: rewindarr
+version: "5.21.0"
+image: "ghcr.io/raunot/rewindarr"
+description: Plex and Jellyfin statistics, dashboards, and viewing history.
+url: https://github.com/Peskinator/homeassistant-addons/tree/main/rewindarr
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+ports:
+  "8383/tcp": 8383
+ports_description:
+  "8383/tcp": Rewindarr web interface
+webui: "http://[HOST]:[PORT:8383]/"
+watchdog: "tcp://[HOST]:[PORT:8383]"
+map:
+  - type: app_config
+    read_only: false
+    path: /app/config
