@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.16.0
+
+- Automated update to stable `bitr8/agregarr:2.16.0`.
+
 ## 2.15.1
 
 - Automated update to stable `bitr8/agregarr:2.15.1`.
