@@ -1,5 +1,5 @@
-ARG BUILD_SOULSYNC_VERSION="3.7.5"
-ARG BUILD_SOULSYNC_IMAGE="ghcr.io/nezreka/soulsync@sha256:280546094ac7dbbb345b669007144675696de8c243bb0873807b9f58fca6c448"
+ARG BUILD_SOULSYNC_VERSION="3.8.0"
+ARG BUILD_SOULSYNC_IMAGE="ghcr.io/nezreka/soulsync@sha256:07ecffdb611a200777fa99a0ab058815bbbae8117f340f6a916a90668e88636e"
 FROM ${BUILD_SOULSYNC_IMAGE} AS upstream
 RUN /opt/venv/bin/python -c 'import json,os; json.dump({k:v for k,v in os.environ.items() if k not in {"HOSTNAME","PWD","SHLVL","_"}}, open("/ha-upstream-env.json","w"))'
 
@@ -14,7 +14,7 @@ ARG BUILD_DATE
 ARG BUILD_REF
 ARG BUILD_REPOSITORY="Peskinator/homeassistant-addons"
 ARG BUILD_VERSION
-ARG BUILD_SOULSYNC_VERSION="3.7.5"
+ARG BUILD_SOULSYNC_VERSION="3.8.0"
 LABEL io.hass.name="SoulSync" \
       io.hass.description="Music requests, discovery, downloads and library management." \
       io.hass.arch="${BUILD_ARCH}" \
